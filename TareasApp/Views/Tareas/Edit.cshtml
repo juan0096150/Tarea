@@ -1,0 +1,88 @@
+@model Tarea
+
+@{
+    ViewData["Title"] = "Editar Tarea";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+
+        <!-- Encabezado -->
+        <div class="d-flex align-items-center mb-4">
+            <a asp-action="Index" class="btn btn-sm btn-outline-secondary me-3">
+                <i class="bi bi-arrow-left"></i>
+            </a>
+            <div>
+                <h1 class="h3 mb-0"><i class="bi bi-pencil me-2 text-warning"></i>Editar Tarea</h1>
+                <small class="text-muted">Modifica los datos de la tarea #@Model.Id</small>
+            </div>
+        </div>
+
+        <!-- Formulario -->
+        <div class="card card-main">
+            <div class="card-body p-4">
+
+                <form asp-action="Edit">
+                    @Html.AntiForgeryToken()
+
+                    <!--
+                        Campo oculto: envía el Id al controlador para identificar
+                        qué tarea actualizar. El usuario no lo ve ni lo modifica.
+                    -->
+                    <input type="hidden" asp-for="Id" />
+                    <input type="hidden" asp-for="FechaCreacion" />
+
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger d-none"></div>
+
+                    <!-- Campo: Título -->
+                    <div class="mb-4">
+                        <label asp-for="Titulo" class="form-label fw-semibold"></label>
+                        <input asp-for="Titulo"
+                               class="form-control form-control-lg"
+                               autofocus />
+                        <span asp-validation-for="Titulo" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Campo: Completada -->
+                    <div class="mb-4">
+                        <div class="form-check form-switch">
+                            <input asp-for="Completada"
+                                   class="form-check-input"
+                                   role="switch"
+                                   id="completadaSwitch" />
+                            <label class="form-check-label" for="completadaSwitch">
+                                @Html.DisplayNameFor(m => m.Completada)
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Info de solo lectura: fecha de creación -->
+                    <div class="mb-4 p-3 bg-light rounded">
+                        <small class="text-muted">
+                            <i class="bi bi-calendar3 me-1"></i>
+                            Creada el: <strong>@Model.FechaCreacion.ToString("dd/MM/yyyy HH:mm")</strong>
+                        </small>
+                    </div>
+
+                    <!-- Botones -->
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-warning flex-grow-1 text-white">
+                            <i class="bi bi-save me-1"></i>Guardar Cambios
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">
+                            Cancelar
+                        </a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation-unobtrusive@3.2.12/dist/jquery.validate.unobtrusive.min.js"></script>
+}

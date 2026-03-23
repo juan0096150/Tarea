@@ -1,0 +1,87 @@
+@model Tarea
+
+@{
+    ViewData["Title"] = "Nueva Tarea";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7 col-lg-6">
+
+        <!-- Encabezado -->
+        <div class="d-flex align-items-center mb-4">
+            <a asp-action="Index" class="btn btn-sm btn-outline-secondary me-3">
+                <i class="bi bi-arrow-left"></i>
+            </a>
+            <div>
+                <h1 class="h3 mb-0"><i class="bi bi-plus-circle me-2 text-primary"></i>Nueva Tarea</h1>
+                <small class="text-muted">Completa el formulario para agregar una tarea</small>
+            </div>
+        </div>
+
+        <!-- Formulario -->
+        <div class="card card-main">
+            <div class="card-body p-4">
+
+                <!--
+                    asp-action="Create" → el formulario hace POST a /Tareas/Create
+                    Tag Helpers de ASP.NET Core generan automáticamente el action y method.
+                -->
+                <form asp-action="Create">
+                    @Html.AntiForgeryToken()
+
+                    <!-- Resumen de errores de validación del modelo -->
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger d-none"></div>
+
+                    <!-- Campo: Título -->
+                    <div class="mb-4">
+                        <label asp-for="Titulo" class="form-label fw-semibold"></label>
+                        <input asp-for="Titulo"
+                               class="form-control form-control-lg"
+                               placeholder="Ej: Estudiar Entity Framework Core"
+                               autofocus />
+                        <!--
+                            asp-validation-for genera el <span> con el mensaje de error
+                            que viene de los [DataAnnotations] del modelo Tarea.
+                        -->
+                        <span asp-validation-for="Titulo" class="text-danger small"></span>
+                    </div>
+
+                    <!-- Campo: Completada -->
+                    <div class="mb-4">
+                        <div class="form-check form-switch">
+                            <input asp-for="Completada"
+                                   class="form-check-input"
+                                   role="switch"
+                                   id="completadaSwitch" />
+                            <label class="form-check-label" for="completadaSwitch">
+                                Marcar como completada desde el inicio
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Botones de acción -->
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary flex-grow-1">
+                            <i class="bi bi-save me-1"></i>Crear Tarea
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">
+                            Cancelar
+                        </a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <!--
+        Scripts de validación del lado del cliente (jQuery Validate).
+        Trabajan junto con los [DataAnnotations] para validar antes de enviar el formulario.
+    -->
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation-unobtrusive@3.2.12/dist/jquery.validate.unobtrusive.min.js"></script>
+}

@@ -1,0 +1,131 @@
+﻿@model IEnumerable<Tarea>
+
+@{
+    ViewData["Title"] = "Mis Tareas";
+    string filtroActual = ViewBag.FiltroActual ?? "todas";
+}
+
+<!-- ── Encabezado ─────────────────────────────────────────────────────────── -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-1"><i class="bi bi-list-check me-2 text-primary"></i>Mis Tareas</h1>
+        <small class="text-muted">Gestiona tus tareas pendientes y completadas</small>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-1"></i>Nueva Tarea
+    </a>
+</div>
+
+<!-- ── Tarjetas de resumen ─────────────────────────────────────────────────── -->
+<div class="row g-3 mb-4">
+    <div class="col-sm-4">
+        <div class="card card-main text-center p-3">
+            <div class="display-6 fw-bold text-primary">@ViewBag.TotalTareas</div>
+            <div class="text-muted small">Total de tareas</div>
+        </div>
+    </div>
+    <div class="col-sm-4">
+        <div class="card card-main text-center p-3">
+            <div class="display-6 fw-bold text-success">@ViewBag.TotalCompletadas</div>
+            <div class="text-muted small">Completadas</div>
+        </div>
+    </div>
+    <div class="col-sm-4">
+        <div class="card card-main text-center p-3">
+            <div class="display-6 fw-bold text-secondary">@ViewBag.TotalPendientes</div>
+            <div class="text-muted small">Pendientes</div>
+        </div>
+    </div>
+</div>
+
+<!-- ── Filtros ─────────────────────────────────────────────────────────────── -->
+<div class="mb-3 d-flex gap-2 flex-wrap">
+    <a asp-action="Index"
+       class="btn btn-sm btn-outline-secondary btn-filtro @(filtroActual == "todas" ? "activo active" : "")">
+        <i class="bi bi-grid me-1"></i>Todas
+    </a>
+    <a asp-action="Index" asp-route-filtro="pendientes"
+       class="btn btn-sm btn-outline-warning btn-filtro @(filtroActual == "pendientes" ? "activo active" : "")">
+        <i class="bi bi-hourglass-split me-1"></i>Pendientes
+    </a>
+    <a asp-action="Index" asp-route-filtro="completadas"
+       class="btn btn-sm btn-outline-success btn-filtro @(filtroActual == "completadas" ? "activo active" : "")">
+        <i class="bi bi-check-circle me-1"></i>Completadas
+    </a>
+</div>
+
+<!-- ── Tabla de tareas ─────────────────────────────────────────────────────── -->
+<div class="card card-main">
+    <div class="card-body p-0">
+        @if (!Model.Any())
+        {
+            <!-- Estado vacío -->
+            <div class="text-center py-5 text-muted">
+                <i class="bi bi-inbox display-4 d-block mb-2"></i>
+                <p>No hay tareas que mostrar.</p>
+                <a asp-action="Create" class="btn btn-primary btn-sm">
+                    <i class="bi bi-plus-lg me-1"></i>Crear primera tarea
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width:50px" class="text-center">ID</th>
+                            <th>Título</th>
+                            <th style="width:130px" class="text-center">Estado</th>
+                            <th style="width:120px" class="text-center">Creada</th>
+                            <th style="width:180px" class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var tarea in Model)
+                        {
+                            <tr class="@(tarea.Completada ? "tarea-completada" : "")">
+                                <td class="text-center text-muted">@tarea.Id</td>
+
+                                <td class="titulo-tarea fw-semibold">@tarea.Titulo</td>
+
+                                <td class="text-center">
+                                    <!-- Botón para cambiar estado rápidamente -->
+                                    <form asp-action="ToggleCompletada" asp-route-id="@tarea.Id"
+                                          method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit"
+                                                class="badge border-0 @(tarea.Completada ? "badge-completada" : "badge-pendiente")"
+                                                style="cursor:pointer"
+                                                title="Haz clic para cambiar estado">
+                                            @(tarea.Completada ? "✔ Completada" : "⏳ Pendiente")
+                                        </button>
+                                    </form>
+                                </td>
+
+                                <td class="text-center text-muted small">
+                                    @tarea.FechaCreacion.ToString("dd/MM/yyyy")
+                                </td>
+
+                                <td class="text-center">
+                                    <!-- Editar -->
+                                    <a asp-action="Edit" asp-route-id="@tarea.Id"
+                                       class="btn btn-sm btn-outline-primary me-1"
+                                       title="Editar">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <!-- Eliminar -->
+                                    <a asp-action="Delete" asp-route-id="@tarea.Id"
+                                       class="btn btn-sm btn-outline-danger"
+                                       title="Eliminar">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>
